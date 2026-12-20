@@ -414,3 +414,8 @@ html[data-theme="dark"] .logo{border-color:transparent}
   .lang-switch{font-size:.74rem;padding:.32rem .5rem}
   .theme-btn{width:30px;height:30px}
 }
+@media (max-width:460px){
+  html[lang="en"] .nav .brand{font-size:0}
+  html[lang="en"] .nav .brand .mark{font-size:.72rem}
+  .nav{overflow-x:clip}
+}
