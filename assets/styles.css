@@ -297,3 +297,41 @@ textarea{min-height:96px;resize:vertical}
   .cta-row .btn{width:100%}
   .cta-row .link{text-align:center;padding:.4rem 0}
 }
+
+/* ---------- marquees (logos + photos) ---------- */
+.marquee{
+  position:relative;overflow:hidden;
+  padding-block:8px;
+  margin-top:18px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.marquee-track{
+  display:flex;width:max-content;direction:ltr;
+  animation:marquee-scroll 44s linear infinite;
+  will-change:transform;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;gap:10px;padding-inline-end:10px}
+@keyframes marquee-scroll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+.marquee--logos .logo{width:96px;flex:0 0 96px;aspect-ratio:1/1}
+.marquee--photos .photo{
+  width:min(78vw,320px);flex:0 0 auto;
+  aspect-ratio:4/3;object-fit:cover;
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+}
+.marquee--photos .marquee-track{animation-duration:60s}
+@media (min-width:760px){
+  .marquee--logos .logo{width:120px;flex-basis:120px}
+  .marquee--photos .photo{width:340px}
+  .marquee--logos .marquee-track{animation-duration:50s}
+  .marquee--photos .marquee-track{animation-duration:70s}
+}
+@media (prefers-reduced-motion: reduce){
+  .marquee{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;mask-image:none;-webkit-mask-image:none}
+  .marquee-track{animation:none;transform:none}
+}
