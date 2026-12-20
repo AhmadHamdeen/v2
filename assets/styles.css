@@ -402,3 +402,15 @@ html[data-theme="dark"] .logo{border-color:transparent}
 .proof-stats div,.problem,.card,.quote,.form-wrap,.steps li,.proof,.video-card{background:var(--card)}
 .section--alt{background:var(--dark-2)}
 .site-header{background:var(--header-bg)}
+
+/* keep the header on one line on small phones */
+.nav .btn{white-space:nowrap}
+.brand{white-space:nowrap}
+@media (max-width:460px){
+  .nav{gap:8px}
+  .nav .btn{padding:.5rem .7rem;font-size:.76rem}
+  .brand{font-size:.92rem}
+  .brand .mark{width:26px;height:26px;font-size:.72rem}
+  .lang-switch{font-size:.74rem;padding:.32rem .5rem}
+  .theme-btn{width:30px;height:30px}
+}
